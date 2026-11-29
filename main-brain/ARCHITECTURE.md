@@ -1,6 +1,10 @@
 # Architecture — Admin CMS
 
-Last consolidated: 2026-11-09. Source/configuration reviewed locally; test/build/hosted evidence is historical unless explicitly stated. No live service inspection or application test rerun occurred in this documentation task.
+## Release checkpoint — November 19, 2026
+
+The production backend controls Google Play checkout availability for mapped batches. Android manifest compatibility is owned by the mobile build. See [batch mapping and purchase verification](../../C50-Project/docs/google-play-billing.md) and [Android release evidence](../../c50-mobile/main-brain/CURRENT-STATE.md).
+
+Initial consolidation on 2026-11-09. Source/configuration reviewed locally; test/build/hosted evidence is historical unless explicitly stated. No live service inspection or application test rerun occurred in this documentation task.
 
 Standalone Vite/React static app with authenticated shell and Batches, Syllabus and Homepage CMS views. Selecting Content on a batch passes its ID into the syllabus editor. The standalone panel is the sole management UI; the embedded Web console was removed from local source November 12.
 

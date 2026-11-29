@@ -1,5 +1,14 @@
 # Roadmap — Admin CMS
 
+## Release checkpoint — November 19, 2026
+
+Inspect the version 7 AAB manifest, replace the version 5 draft bundle and recheck device availability in Play Console. On a Play install, verify checkout and restore for a mapped batch, access on the website under the same account and one matching Admin ledger entry. Track merchant payout verification separately. See [Android release evidence](../../c50-mobile/main-brain/CURRENT-STATE.md).
+
+## Google Play batch checkout verified on 2026-11-19
+
+Render showed `GOOGLE_PLAY_BILLING_ENABLED` set to `true` for production `c50-web`. Environment-update deployment `dep-dbuqb0ec6qcc73b3mem0` succeeded at revision `78d9680` on November 18. This supersedes the tester-only rollout observation. The two eligible mapped batches are Test Batch and Test 1. Customers must use a Play-installed billing-enabled release in a supported selling region. Physical-device purchase, restore and production Play distribution remain unverified in this check.
+
+
 ## Premium Notes and expandable Study Spaces — 2026-11-18
 
 Implemented: individual/bundle catalog, external Buy/form workflow, per-account Pending/Purchased/Rejected states, manual Admin review with decision history and separate delivery status. Android Study Spaces now has Show more/Show less instead of horizontal scrolling. The external Buy button is included in the Play/AAB variant by explicit user request; no Play-program eligibility or publication approval is claimed. Existing batch payments are unchanged.
@@ -24,7 +33,7 @@ Applied: Supabase migrations 20261115062543 and 20261115062749. Google tokens/ac
 Not complete: Google Cloud/Play credentials, RTDN/scheduler configuration, product activation, verified AAB upload/Internal release, physical-device acceptance, Google financial totals/refund catch-up and production release. EAS build cda43959-bd39-4a2b-abf2-88fc12678c27 (version code 5) finished successfully and was uploaded to a saved Internal testing draft; not released to testers or production. No real charge or production Play release. See [shared runbook](../../C50-Project/docs/google-play-billing.md).
 
 
-Last consolidated: 2026-11-09. Source/configuration reviewed locally; test/build/hosted evidence is historical unless explicitly stated. No live service inspection or application test rerun occurred in this documentation task.
+Initial consolidation on 2026-11-09. Source/configuration reviewed locally; test/build/hosted evidence is historical unless explicitly stated. No live service inspection or application test rerun occurred in this documentation task.
 
 | Priority | Work | Acceptance evidence |
 | --- | --- | --- |
@@ -108,3 +117,11 @@ Added a tester-only exception to the disabled checkout gate, using authenticated
 Web/backend revision 1469d2b075a538060591f6d265752bb9f5610cfe is Live on Render, deployment dep-dbtke34i67rs7391pghg, with the tester identifier configured. Public GOOGLE_PLAY_BILLING_ENABLED was verified false; only the selected confirmed student account bypasses the rollout gate. Both exact batch/product mappings are enabled. Google Console saved the dedicated license-test list and added it to the existing active Internal v5 track. This is a no-charge acceptance step, not a change of the production release target. Install through https://play.google.com/apps/internaltest/4701625687672221084 using the configured Google account, then sign into the configured C50 student account. Use only the Google test payment method; do not make a real charge.
 
 Production version 5 is saved in Publishing overview, awaiting submission. Submission and global checkout activation remain outstanding until device purchase/restore and website/Admin access evidence is recorded. No new Android build, real purchase, payout change or manual enrollment was made. Normal Render build command was restored. Latest source tests: five Google tests, Web TypeScript/build passed; previous 31-test suite passed before the tester-gate edit. Main Brain updates after the final hosted verification are local documentation records, not a further deployed application revision.
+
+## 2026-11-19 — Hosted Admin Premium Notes connectivity
+
+The production API rejected the Admin origin during browser preflight (HTTP 403), preventing the catalog and verification queue from loading. Web revision `8aa5a26` added the exact production Netlify Admin origin to the CORS allowlist. Both hosted endpoints subsequently returned 204 for preflight with the Admin origin allowed and 401 for an anonymous GET. Web TypeScript, production build and four Premium Notes tests passed. Signed-in hosted list rendering and writes were not exercised.
+
+## 2026-11-19 — Admin payment management rollout
+
+Web revision `0ead75e` and Admin revision `023240b` added reconciliation and stale test closure. On November 19 the hosted Netlify bundle contained the close action and the Render close endpoint returned 401 without a session. A read-only Supabase query confirmed the reported pending attempt satisfies the database eligibility filters. Web TypeScript, both production builds and 25 backend tests passed. Admin lint completed with warnings. Signed-in closure and provider reconciliation remain unverified in production. No customer payment was modified during validation.

@@ -1,9 +1,10 @@
 # Admin CMS — Main Brain
 
-Latest feature update (2026-11-18): Premium Notes and Android Study Spaces expansion. See [current evidence](CURRENT-STATE.md) and [canonical Premium Notes runbook](../../C50-Project/docs/premium-notes.md). Earlier dated summaries below remain historical.
+## Release checkpoint — November 19, 2026
 
+Start with [current state](CURRENT-STATE.md) for the November 19 billing rollout and [roadmap](ROADMAP.md) for open acceptance checks. The [Android release evidence](../../c50-mobile/main-brain/CURRENT-STATE.md) tracks the portrait hardware fix for the Play bundle.
 
-Last consolidated: 2026-11-09. Local source/configuration reviewed; historical test and hosted observations are dated below. This documentation pass did not rerun application tests or inspect live services.
+Initial consolidation on 2026-11-09. Local source/configuration reviewed; historical test and hosted observations are dated below. This documentation pass did not rerun application tests or inspect live services.
 
 ## Start here
 
@@ -34,10 +35,10 @@ The [web/backend architecture](../../C50-Project/main-brain/ARCHITECTURE.md) own
 
 Archives are immutable history except credential redaction and necessary corrections clearly annotated with a date. Maintaining these files requires a developer/agent update; no background synchronization service exists.
 
-## Latest feature — 2026-11-12
+## Feature history — 2026-11-12
 
 Test Series catalog synchronization is implemented and the Supabase changes are applied. See [current evidence](CURRENT-STATE.md), [shared/client architecture](ARCHITECTURE.md) and [workflow](WORKFLOWS.md). Hosted application deployment and updated Android APK/device verification remain outstanding.
 
-## Latest session update — 2026-11-13
+## Historical session update — 2026-11-13
 
 Session validation and logout privacy changes are implemented locally. See [current evidence](CURRENT-STATE.md) and [remaining release checks](ROADMAP.md); no deployment or new APK is implied.

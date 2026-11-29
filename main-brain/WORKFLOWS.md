@@ -1,6 +1,10 @@
 # Workflows — Admin CMS
 
-Last consolidated: 2026-11-09. Source/configuration reviewed locally; test/build/hosted evidence is historical unless explicitly stated. No live service inspection or application test rerun occurred in this documentation task.
+## Release checkpoint — November 19, 2026
+
+For a new paid batch follow the runbook for [batch mapping and purchase verification](../../C50-Project/docs/google-play-billing.md). During acceptance, match the Google purchase to the student and batch in Admin, then confirm website access with the same student account. Track Play bundle eligibility in the [Android release evidence](../../c50-mobile/main-brain/CURRENT-STATE.md).
+
+Initial consolidation on 2026-11-09. Source/configuration reviewed locally; test/build/hosted evidence is historical unless explicitly stated. No live service inspection or application test rerun occurred in this documentation task.
 
 ## Develop and verify
 
@@ -58,3 +62,7 @@ See the [canonical Google Play contract and rollout workflow](../../C50-Project/
 ## Premium Notes workflow — 2026-11-18
 
 Admin publishes a listing with a genuine HTTPS checkout/form URL; customer signs in, opens details and taps Buy. Pending records a checkout request, not a payment. Admin independently matches form/payment records, records approval or rejection with a reason, and tracks delivery separately. Reopen retries use the same request. Archive listings instead of deleting history. Clients refresh on return and every 30 seconds while visible. See [canonical Premium Notes runbook](../../C50-Project/docs/premium-notes.md) for testing, safe rollout and the Play publication boundary.
+
+## 2026-11-19 — Pending Razorpay attempts
+
+In Admin → Payments, **Check with Razorpay** reconciles a pending attempt against the configured provider mode using the existing order, receipt and capture checks. For a test attempt more than 24 hours old with no provider references, check the receipt in the Razorpay Test dashboard first. If there was no payment, choose **Close test attempt** and confirm. With live checkout configured, the server conditionally marks that row failed and records the reason, administrator ID and update time. A concurrent change to status or references prevents closure. The operation preserves history and does not grant enrollment. Google Play status continues to use its provider-specific verification flow.

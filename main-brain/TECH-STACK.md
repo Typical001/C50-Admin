@@ -1,6 +1,10 @@
 # Tech stack — Admin CMS
 
-Last consolidated: 2026-11-09. Local source/configuration reviewed; historical test and hosted observations are dated below. This documentation pass did not rerun application tests or inspect live services.
+## Release checkpoint — November 19, 2026
+
+Production batch checkout uses the Render setting `GOOGLE_PLAY_BILLING_ENABLED`. The mobile EAS profile produces the Play artifact. Operational references cover [batch mapping and purchase verification](../../C50-Project/docs/google-play-billing.md) and [Android release evidence](../../c50-mobile/main-brain/CURRENT-STATE.md).
+
+Initial consolidation on 2026-11-09. Local source/configuration reviewed; historical test and hosted observations are dated below. This documentation pass did not rerun application tests or inspect live services.
 
 Source: [package.json](../package.json), [package-lock.json](../package-lock.json), [.env.example](../.env.example). Values below are declared manifest ranges, not a claim that every package is used or that every installed version matches. Use the lockfile for reproducible resolution.
 

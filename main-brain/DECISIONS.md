@@ -1,6 +1,10 @@
 # Decisions — Admin CMS
 
-Last consolidated: 2026-11-09. Source/configuration reviewed locally; test/build/hosted evidence is historical unless explicitly stated. No live service inspection or application test rerun occurred in this documentation task.
+## Release checkpoint — November 19, 2026
+
+The November 18 Render rollout enabled Google Play batch checkout for eligible mapped products. Premium Notes approvals continue to use the separate [manual review workflow](../../C50-Project/docs/premium-notes.md). See [batch mapping and purchase verification](../../C50-Project/docs/google-play-billing.md).
+
+Initial consolidation on 2026-11-09. Source/configuration reviewed locally; test/build/hosted evidence is historical unless explicitly stated. No live service inspection or application test rerun occurred in this documentation task.
 
 | Decision | Reason / consequence |
 | --- | --- |

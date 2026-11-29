@@ -134,3 +134,19 @@ Built: production AAB versionCode 6, EAS build a4a12973-bace-483d-8fee-ab6d354bb
 Release checkpoint: Web/backend revision 266a6cc54a28ff8616fcc9d0c4277a4c1d9cdcbb pushed and hosted rollout observed: asset index-DE48gmpx.js contains Premium Notes; anonymous catalog returns HTTP 200 with an empty array and no-store; own-request and both Admin read routes return HTTP 401 without login. Render dashboard deployment ID was not inspected. Admin revision 356662ac10bd9a749fae687fecb9f2809f0c0a88 pushed; hosted asset index-BwDqKVye.js contains Premium Notes controls. Signed-in hosted Admin save/reload is not claimed. Actual product/form configuration, physical-device acceptance, external seller/payment matching and Play publication remain outstanding.
 
 [canonical Premium Notes runbook](../../C50-Project/docs/premium-notes.md)
+
+## Google Play batch checkout verified on 2026-11-19
+
+Render showed `GOOGLE_PLAY_BILLING_ENABLED` set to `true` for production `c50-web`. Environment-update deployment `dep-dbuqb0ec6qcc73b3mem0` succeeded at revision `78d9680` on November 18. This supersedes the tester-only rollout observation. The two eligible mapped batches are Test Batch and Test 1. Customers must use a Play-installed billing-enabled release in a supported selling region. Physical-device purchase, restore and production Play distribution remain unverified in this check.
+
+## Release checkpoint — November 19, 2026
+
+Reconciled the current release record with the reported version 5 device filter, the optional portrait declaration and the version 7 EAS build. See [Android release evidence](../../c50-mobile/main-brain/CURRENT-STATE.md) for artifact and device verification status.
+
+## 2026-11-19 — Hosted Admin Premium Notes connectivity
+
+The production API rejected the Admin origin during browser preflight (HTTP 403), preventing the catalog and verification queue from loading. Web revision `8aa5a26` added the exact production Netlify Admin origin to the CORS allowlist. Both hosted endpoints subsequently returned 204 for preflight with the Admin origin allowed and 401 for an anonymous GET. Web TypeScript, production build and four Premium Notes tests passed. Signed-in hosted list rendering and writes were not exercised.
+
+## 2026-11-19 — Admin payment management rollout
+
+Web revision `0ead75e` and Admin revision `023240b` added reconciliation and stale test closure. On November 19 the hosted Netlify bundle contained the close action and the Render close endpoint returned 401 without a session. A read-only Supabase query confirmed the reported pending attempt satisfies the database eligibility filters. Web TypeScript, both production builds and 25 backend tests passed. Admin lint completed with warnings. Signed-in closure and provider reconciliation remain unverified in production. No customer payment was modified during validation.
